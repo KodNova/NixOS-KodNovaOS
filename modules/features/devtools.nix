@@ -4,6 +4,7 @@ _: {
       pkgs.opencode
       pkgs.opencode-desktop
       pkgs.t3code
+      pkgs.claude-code
     ];
   };
 }
