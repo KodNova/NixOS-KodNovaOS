@@ -56,8 +56,17 @@ _: {
             ".local/share/opentui"
             ".local/state/opencode"
 
+            #claude-code
+            ".claude"
+            ".cache/claude-cli-nodejs"
+
+            #t3code
+            ".t3"
+            ".config/t3code-v2"
+            ".cache/t3code"
+
             #lazygit
-            "./local/state/lazygit"
+            ".local/state/lazygit"
             ".config/lazygit"
 
             #discord
