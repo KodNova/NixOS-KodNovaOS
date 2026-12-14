@@ -57,11 +57,17 @@ _: {
             ".local/state/opencode"
 
             #claude-code
-            ".claude"
+            {
+              directory = ".claude";
+              mode = "0700";
+            }
             ".cache/claude-cli-nodejs"
 
             #t3code
-            ".t3"
+            {
+              directory = ".t3";
+              mode = "0700";
+            }
             ".config/t3code-v2"
             ".cache/t3code"
 
@@ -132,6 +138,8 @@ _: {
           ];
           files = [
             ".zsh_history"
+            #claude-code
+            ".claude.json"
           ];
         };
       };
