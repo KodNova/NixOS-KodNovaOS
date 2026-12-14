@@ -56,8 +56,23 @@ _: {
             ".local/share/opentui"
             ".local/state/opencode"
 
+            #claude-code
+            {
+              directory = ".claude";
+              mode = "0700";
+            }
+            ".cache/claude-cli-nodejs"
+
+            #t3code
+            {
+              directory = ".t3";
+              mode = "0700";
+            }
+            ".config/t3code-v2"
+            ".cache/t3code"
+
             #lazygit
-            "./local/state/lazygit"
+            ".local/state/lazygit"
             ".config/lazygit"
 
             #discord
@@ -123,6 +138,8 @@ _: {
           ];
           files = [
             ".zsh_history"
+            #claude-code
+            ".claude.json"
           ];
         };
       };
