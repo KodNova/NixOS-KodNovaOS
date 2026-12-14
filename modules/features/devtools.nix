@@ -3,6 +3,7 @@ _: {
     environment.systemPackages = [
       pkgs.opencode
       pkgs.opencode-desktop
+      pkgs.t3code
     ];
   };
 }

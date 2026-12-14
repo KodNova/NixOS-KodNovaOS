@@ -10,7 +10,7 @@
         remotePlay.openFirewall = true;
         dedicatedServer.openFirewall = true;
       };
-      zwift.enable = true;
+      zwift.enable = false;
     };
   };
 }
