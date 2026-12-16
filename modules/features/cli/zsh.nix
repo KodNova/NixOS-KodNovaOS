@@ -92,6 +92,8 @@ _: {
           vpndown = "sudo tailscale up --exit-node=";
 
           dev = "nix develop --command zsh";
+          # SHA-256 git repos: libgit2 can't read them, so bypass git with path:
+          dev256 = "nix develop path:. --command zsh";
           pn = "pnpm";
         };
       };
