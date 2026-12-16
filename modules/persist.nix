@@ -78,9 +78,6 @@ _: {
             #discord
             ".config/discord"
 
-            #plex
-            ".config/plexamp"
-
             #vlc
             ".config/vlc"
 
