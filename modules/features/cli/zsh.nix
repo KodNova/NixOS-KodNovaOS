@@ -92,8 +92,9 @@ _: {
           vpndown = "sudo tailscale up --exit-node=";
 
           dev = "nix develop --command zsh";
-          # SHA-256 git repos: libgit2 can't read them, so bypass git with path:
-          dev256 = "nix develop path:. --command zsh";
+          # SHA-256 git repos: libgit2 can't read them, so bypass git with path:.
+          # path: copies the whole dir into the store, so keep cargo's target/ outside it.
+          dev256 = "CARGO_TARGET_DIR=/repos/256_cargo_target/\${PWD:t} nix develop path:. --command zsh";
           pn = "pnpm";
         };
       };
