@@ -3,6 +3,8 @@ _: {
     environment.systemPackages = [
       pkgs.opencode
       pkgs.opencode-desktop
+      pkgs.claude-code
+      pkgs.codex
       # Wrap T3 so its git calls use ~/.ssh/t3Key however it is launched
       (pkgs.symlinkJoin {
         name = "t3code-${pkgs.t3code.version}";
@@ -17,7 +19,6 @@ _: {
           done
         '';
       })
-      pkgs.claude-code
     ];
   };
 }

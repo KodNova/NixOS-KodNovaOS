@@ -63,6 +63,12 @@ _: {
             }
             ".cache/claude-cli-nodejs"
 
+            #codex
+            {
+              directory = ".codex";
+              mode = "0700";
+            }
+
             #t3code
             {
               directory = ".t3";
