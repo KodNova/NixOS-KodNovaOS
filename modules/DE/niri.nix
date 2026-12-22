@@ -2,7 +2,7 @@
   flake.nixosModules = {
     niri = {pkgs, ...}: {
       imports = [inputs.niri.nixosModules.niri];
-      nixpkgs.overlays = [inputs.niri.overlays.niri];
+      niri-flake.cache.enable = false;
       programs.niri = {
         enable = true;
         # niri-flake only for its settings module; niri itself from nixpkgs,
