@@ -95,6 +95,13 @@ _: {
             ".config/zellij"
             ".cache/zellij"
 
+            #thunderbird
+            {
+              directory = ".thunderbird";
+              mode = "0700";
+            }
+            ".cache/thunderbird"
+
             #Signal
             ".config/Signal"
 
