@@ -32,14 +32,16 @@ _: {
 
     server = _: {
       services.openssh = {
-        # WARN:ssh enabled
+        # WARN:ssh enabled, reachable only over the tailnet
         enable = true;
         ports = [2222];
+        openFirewall = false;
         settings = {
           PermitRootLogin = "without-password";
           PasswordAuthentication = true;
         };
       };
+      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [2222];
     };
   };
 }

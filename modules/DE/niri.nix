@@ -2,24 +2,13 @@
   flake.nixosModules = {
     niri = {pkgs, ...}: {
       imports = [inputs.niri.nixosModules.niri];
-      nixpkgs.overlays = [
-        inputs.niri.overlays.niri
-        # NOTE: remove this once niri-flake fixes libdisplay-info_0_2 removal from nixpkgs
-        (final: prev: {
-          libdisplay-info_0_2 = prev.libdisplay-info.overrideAttrs (oldAttrs: rec {
-            version = "0.2.0";
-            src = prev.fetchFromGitLab {
-              domain = "gitlab.freedesktop.org";
-              owner = "emersion";
-              repo = "libdisplay-info";
-              rev = version;
-              hash = "sha256-6xmWBrPHghjok43eIDGeshpUEQTuwWLXNHg7CnBUt3Q=";
-            };
-          });
-        })
-        # ~~~~~~~
-      ];
-      programs.niri.enable = true;
+      niri-flake.cache.enable = false;
+      programs.niri = {
+        enable = true;
+        # niri-flake only for its settings module; niri itself from nixpkgs,
+        # since niri-flake's niri-stable is pinned to an old release
+        package = pkgs.niri;
+      };
 
       environment.systemPackages = [
         pkgs.playerctl
