@@ -4,43 +4,40 @@ _: {
       environment.systemPackages = [pkgs.waypipe];
     };
 
-    sol = _: {
-      services = {
-        # WARN:ssh enabled
-        openssh = {
-          enable = true;
-          ports = [2222];
-          settings = {
-            PermitRootLogin = "without-password";
-            PasswordAuthentication = true;
-          };
+    # NOTE: openssh on 2222 for waypipe (Tailscale SSH lacks -R forwarding),
+    # reachable only over the tailnet
+    solModule = _: {
+      services.openssh = {
+        enable = true;
+        ports = [2222];
+        openFirewall = false;
+        settings = {
+          PermitRootLogin = "no";
+          PasswordAuthentication = true;
         };
       };
+      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [2222];
     };
 
-    luna = _: {
-      services = {
-        openssh = {
-          enable = false;
-          ports = [2222];
-          settings = {
-            PermitRootLogin = "without-password";
-            PasswordAuthentication = true;
-          };
+    lunaModule = _: {
+      services.openssh = {
+        enable = false;
+        ports = [2222];
+        settings = {
+          PermitRootLogin = "without-password";
+          PasswordAuthentication = true;
         };
       };
     };
 
     server = _: {
-      services = {
-        openssh = {
-          # WARN:ssh enabled
-          enable = true;
-          ports = [2222];
-          settings = {
-            PermitRootLogin = "without-password";
-            PasswordAuthentication = true;
-          };
+      services.openssh = {
+        # WARN:ssh enabled
+        enable = true;
+        ports = [2222];
+        settings = {
+          PermitRootLogin = "without-password";
+          PasswordAuthentication = true;
         };
       };
     };

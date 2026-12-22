@@ -23,7 +23,6 @@
 
       environment.systemPackages = [
         pkgs.playerctl
-        pkgs.wofi
         pkgs.rose-pine-cursor
         pkgs.wl-clipboard
         pkgs.swayidle
@@ -62,11 +61,7 @@
       };
 
       my.home = _: {
-        home.packages = [pkgs.xdg-desktop-portal-gtk pkgs.cliphist];
-        services = {
-          cliphist.enable = true;
-          cliphist.allowImages = true;
-        };
+        home.packages = [pkgs.xdg-desktop-portal-gtk];
 
         home.pointerCursor = {
           enable = true;
@@ -93,8 +88,6 @@
                 ];
               }
               {command = ["noctalia"];}
-              {command = ["systemctl" "--user" "restart" "cliphist.service"];}
-              {command = ["systemctl" "--user" "restart" "cliphist-images.service"];}
               {
                 command = [
                   "swayidle"
@@ -148,11 +141,7 @@
               "Ctrl+Alt+Delete".action.spawn = ["noctalia" "msg" "session" "lock"];
 
               # clipboard
-              "Alt+Ctrl+V".action.spawn = [
-                "sh"
-                "-c"
-                "cliphist list | wofi --dmenu | cliphist decode | wl-copy"
-              ];
+              "Alt+Ctrl+V".action.spawn = ["noctalia" "msg" "panel-toggle" "clipboard"];
 
               #mouse
               "Mod+WheelScrollDown".action.focus-column-right = {};
@@ -174,6 +163,8 @@
               "Mod+Shift+J".action.move-window-down = {};
               "Mod+Comma".action.consume-or-expel-window-left = {};
               "Mod+Period".action.consume-or-expel-window-right = {};
+              "Mod+Ctrl+Shift+H".action.move-column-to-monitor-left = {};
+              "Mod+Ctrl+Shift+L".action.move-column-to-monitor-right = {};
 
               # Resize
               "Mod+Alt+H".action.set-column-width = "-40";
@@ -193,10 +184,12 @@
               "Ctrl+Shift+B".action.spawn = "app.zen_browser.zen";
               "Ctrl+Shift+Q".action.spawn = "signal-desktop";
               "Ctrl+Shift+M".action.spawn = "thunderbird";
+              "Ctrl+Shift+3".action.spawn = "t3code-desktop";
               "Ctrl+Shift+P".action.spawn = ["bash" "-c" "pkill pavucontrol || pavucontrol"];
 
               # Screenshots
-              "Mod+Print".action."screenshot-screen" = {};
+              "Print".action."screenshot-screen" = {};
+              "Mod+Print".action."screenshot-window" = {};
               "Ctrl+Shift+Print".action."screenshot" = {};
 
               # Media
@@ -206,7 +199,7 @@
               };
               "XF86AudioStop" = {
                 allow-when-locked = true;
-                action.spawn = ["playerctl" "play-pause"];
+                action.spawn = ["playerctl" "stop"];
               };
               "XF86AudioPrev" = {
                 allow-when-locked = true;

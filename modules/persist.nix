@@ -63,6 +63,12 @@ _: {
             }
             ".cache/claude-cli-nodejs"
 
+            #codex
+            {
+              directory = ".codex";
+              mode = "0700";
+            }
+
             #t3code
             {
               directory = ".t3";
@@ -88,6 +94,13 @@ _: {
             #zellij
             ".config/zellij"
             ".cache/zellij"
+
+            #thunderbird
+            {
+              directory = ".thunderbird";
+              mode = "0700";
+            }
+            ".cache/thunderbird"
 
             #Signal
             ".config/Signal"
