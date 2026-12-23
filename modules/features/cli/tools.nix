@@ -10,6 +10,7 @@ _: {
       pkgs.tokei
       pkgs.bottom
       pkgs.sshfs
+      pkgs.python3 # for AI agents, which constantly reach for it
     ];
 
     my.home = {
