@@ -9,8 +9,9 @@ is `modules/features/ai/instructions.md` in `/repos/NixOS-KodNovaOS`.
 ## Start here
 
 - If the project root has a `plan.md`, read it first. It belongs to the user.
-  Without explicit permission edit only its `ADD NOTES & CHANGES` section. If
-  that section is absent, put notes in your summary.
+  Without explicit permission edit only its `ADD NOTES & CHANGES` section. Keep
+  that to short open items and remove resolved ones. If the section is absent,
+  put notes in your summary.
 
 ## Git
 
@@ -69,6 +70,21 @@ shell:
 
 Report which ones you ran and whether they passed. If something fails, say so
 and show the error. Don't claim the work is finished when it doesn't build.
+
+## Running games and other windows
+
+You can run games, uncapped benchmarks and scripted captures while the desktop
+is locked and the monitors are asleep (tested on `sol` with Niri and Vulkan).
+Leave the session locked and let the monitors sleep. No caffeine mode is needed.
+
+- **Turn VSync off on a locked desktop**, and for any throughput measurement.
+  With VSync on, a locked session presents at about 1 FPS. That is presentation
+  throttling, not the game being slow.
+- Keep lock and monitor states the same across runs you compare.
+- For normal play or VSync measurements, use an unlocked desktop with the target
+  monitor awake. Check the session first (`no` = unlocked):
+
+      loginctl show-session "$(loginctl list-sessions --no-legend | awk '$4=="seat0"{print $1}')" -p LockedHint --value
 
 ## Stay inside the project folder
 
