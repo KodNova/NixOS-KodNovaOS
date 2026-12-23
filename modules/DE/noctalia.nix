@@ -137,7 +137,7 @@ _: {
               };
             };
             theme = {
-              builtin = "Catppuccin";
+              builtin = "Rosé Pine";
               mode = "dark";
               source = "builtin";
               wallpaper_scheme = "m3-content";
