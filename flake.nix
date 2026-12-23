@@ -11,6 +11,10 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     zwift.url = "github:netbrain/zwift";
     niri.url = "github:sodiboo/niri-flake";
+    helium = {
+      url = "github:schembriaiden/helium-browser-nix-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     noctalia = {
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";

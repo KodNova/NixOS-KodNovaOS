@@ -7,7 +7,7 @@ _: {
 }
 # Installed flatpaks
 # flatseal
-# zen browser (helium is an appimage)
+# zen browser
 # plex
 # Strimo
 # plex-amp

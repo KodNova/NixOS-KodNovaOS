@@ -44,6 +44,13 @@ _: {
             ".zen"
             ".cache/zen"
 
+            #helium
+            {
+              directory = ".config/net.imput.helium";
+              mode = "0700";
+            }
+            ".cache/net.imput.helium"
+
             #TeamSpeak
             ".ts3client"
             ".config/TeamSpeak"
