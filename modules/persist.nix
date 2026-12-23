@@ -51,6 +51,16 @@ _: {
             }
             ".cache/net.imput.helium"
 
+            #bitwarden & proton pass
+            {
+              directory = ".config/Bitwarden";
+              mode = "0700";
+            }
+            {
+              directory = ".config/Proton Pass";
+              mode = "0700";
+            }
+
             #TeamSpeak
             ".ts3client"
             ".config/TeamSpeak"
