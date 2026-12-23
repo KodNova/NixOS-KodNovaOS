@@ -7,7 +7,7 @@ _: {
     my.home = {
       programs = {
         zed-editor = {
-          enable = false;
+          enable = true;
         };
         neovide = {
           enable = false;

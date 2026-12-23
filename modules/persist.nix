@@ -97,6 +97,7 @@ _: {
             #zed
             ".config/zed"
             ".cache/zed"
+            ".local/share/zed"
 
             #zellij
             ".config/zellij"
