@@ -307,6 +307,13 @@ in {
             ".var/app"
             ".local/share/flatpak"
 
+            #gnome settings
+            ".config/dconf"
+            {
+              directory = ".local/share/keyrings";
+              mode = "0700";
+            }
+
             #volume and chosen audio output
             ".local/state/wireplumber"
 

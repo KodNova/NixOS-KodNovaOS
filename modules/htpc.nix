@@ -1,33 +1,9 @@
 _: {
-  # Boots straight into Plex, fullscreen, with no desktop behind it.
-  # The machine picks the user with services.cage.user.
-  flake.nixosModules.htpc = {
-    lib,
-    pkgs,
-    ...
-  }: let
-    plex = "tv.plex.PlexDesktop";
-
-    # Plex is installed by hand (see Docs/Installation.md), so wait for it
-    startPlex = pkgs.writeShellApplication {
-      name = "start-plex";
-      runtimeInputs = [pkgs.flatpak pkgs.dbus];
-      text = ''
-        # Lets the portal open the sign-in browser on this screen
-        dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY || true
-
-        until flatpak info ${plex} >/dev/null 2>&1; do
-          sleep 10
-        done
-        exec flatpak run ${plex}
-      '';
-    };
-  in {
+  # Living room PC: logs in by itself and is managed remotely.
+  # The desktop is a separate module, picked in fleet.nix.
+  flake.nixosModules.htpc = _: {
     services = {
-      cage = {
-        enable = true;
-        program = lib.getExe startPlex;
-      };
+      # Plex is installed by hand (see Docs/Installation.md)
       flatpak.enable = true;
 
       # Managed only over Tailscale SSH, as root
@@ -38,23 +14,22 @@ _: {
       };
     };
 
-    # Reopen Plex if it is closed or crashes
-    systemd.services."cage-tty1".serviceConfig = {
-      Restart = "always";
-      RestartSec = 2;
-    };
-
     # Nobody has a password here; Tailscale SSH is the way in
     users.allowNoPasswordLogin = true;
 
-    # Flatpak needs a portal. Plex sign-in opens the browser through it.
-    xdg.portal = {
-      enable = true;
-      extraPortals = [pkgs.xdg-desktop-portal-gtk];
-      config.common.default = ["gtk"];
-    };
-
-    hardware.graphics.enable = true;
-    fonts.enableDefaultPackages = true;
+    programs.dconf.profiles.user.databases = [
+      {
+        settings = {
+          # With no password, a locked or logged out screen can't be reopened
+          "org/gnome/desktop/lockdown" = {
+            disable-lock-screen = true;
+            disable-log-out = true;
+            disable-user-switching = true;
+          };
+          # Asleep, it can't be reached over SSH. Can be changed in Settings.
+          "org/gnome/settings-daemon/plugins/power".sleep-inactive-ac-type = "nothing";
+        };
+      }
+    ];
   };
 }

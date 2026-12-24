@@ -241,7 +241,7 @@ In the Tailscale admin console, turn off key expiry for `kino`, or it will lock
 you out when the key expires. The tailnet's SSH rules must allow you to log in
 as `root`.
 
-Then install Plex from another machine. It opens on the TV by itself:
+Then install Plex from another machine. It shows up in the GNOME app list:
 
 ```bash
 ssh root@kino

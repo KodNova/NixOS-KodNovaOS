@@ -52,6 +52,7 @@
         self.nixosModules.home-manager
         self.nixosModules.tv
         self.nixosModules.htpc
+        self.nixosModules.gnome
         self.nixosModules.impermanence
       ];
     };

@@ -14,7 +14,10 @@ _: {
       networkmanager.enable = true;
     };
 
-    services.cage.user = "tv";
+    services.displayManager.autoLogin = {
+      enable = true;
+      user = "tv";
+    };
 
     boot = {
       loader = {
