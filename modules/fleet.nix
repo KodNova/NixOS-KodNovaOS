@@ -44,5 +44,16 @@
         self.nixosModules.impermanence
       ];
     };
+
+    kino = inputs.nixpkgs.lib.nixosSystem {
+      modules = [
+        self.nixosModules.kinoModule
+        self.nixosModules.base
+        self.nixosModules.home-manager
+        self.nixosModules.tv
+        self.nixosModules.htpc
+        self.nixosModules.impermanence
+      ];
+    };
   };
 }

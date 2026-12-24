@@ -284,6 +284,39 @@ in {
       };
     };
 
+    htpc = {config, ...}: {
+      environment.persistence."/persist" = {
+        hideMounts = false;
+        directories = [
+          "/var/log"
+          "/var/lib/bluetooth"
+          "/var/lib/nixos"
+          "/var/lib/systemd"
+          "/etc/NetworkManager/system-connections"
+          "/var/lib/NetworkManager"
+          "/var/lib/tailscale"
+          "/var/lib/flatpak"
+        ];
+        files = [
+          "/etc/machine-id"
+        ];
+
+        users = forEachUser config {
+          directories = [
+            #plex and other flatpaks
+            ".var/app"
+            ".local/share/flatpak"
+
+            #volume and chosen audio output
+            ".local/state/wireplumber"
+
+            #firefox
+            ".config/mozilla"
+          ];
+        };
+      };
+    };
+
     solModule = {config, ...}: {
       environment.persistence."/persist" = {
         users = forEachUser config {
