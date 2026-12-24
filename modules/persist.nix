@@ -1,4 +1,7 @@
-_: {
+{lib, ...}: let
+  # The same paths for every user on the machine
+  forEachUser = config: paths: lib.mapAttrs (_: _: paths) config.my.users;
+in {
   flake.nixosModules = {
     workstation = {config, ...}: {
       environment.persistence."/persist" = {
@@ -22,7 +25,7 @@ _: {
           "/etc/machine-id"
         ];
 
-        users.${config.my.username} = {
+        users = forEachUser config {
           directories = [
             "Downloads"
             "Music"
@@ -175,7 +178,7 @@ _: {
 
     gaming = {config, ...}: {
       environment.persistence."/persist" = {
-        users.${config.my.username} = {
+        users = forEachUser config {
           directories = [
             #steam
             ".steam"
@@ -214,7 +217,7 @@ _: {
           "/etc/machine-id"
         ];
 
-        users.${config.my.username} = {
+        users = forEachUser config {
           directories = [
             "Downloads"
             "Music"
@@ -283,7 +286,7 @@ _: {
 
     solModule = {config, ...}: {
       environment.persistence."/persist" = {
-        users.${config.my.username} = {
+        users = forEachUser config {
           directories = [];
         };
       };
@@ -291,7 +294,7 @@ _: {
 
     lunaModule = {config, ...}: {
       environment.persistence."/persist" = {
-        users.${config.my.username} = {
+        users = forEachUser config {
           directories = [];
         };
       };
@@ -299,7 +302,7 @@ _: {
 
     zpmModule = {config, ...}: {
       environment.persistence."/persist" = {
-        users.${config.my.username} = {
+        users = forEachUser config {
           directories = [];
         };
       };

@@ -30,12 +30,6 @@ _: {
               ff = "fastfetch -l NixOS_old";
               oldvim = "nix run github:KodNova/Neovim-nvf";
               vim = "nix run github:KodNova/Neovim-Nixvim";
-
-              nc = "/repos/NixOS-KodNovaOS";
-              fleet = "vim /repos/NixOS-KodNovaOS/modules/fleet.nix";
-              keep = "vim /repos/NixOS-KodNovaOS/modules/persist.nix";
-              myzsh = "vim /repos/NixOS-KodNovaOS/modules/features/cli/zsh.nix";
-              firewall = "vim /repos/NixOS-KodNovaOS/modules/features/security.nix";
             };
 
             oh-my-zsh = {

@@ -2,11 +2,12 @@ _: {
   flake.nixosModules.server = {
     pkgs,
     config,
+    lib,
     ...
   }: {
     virtualisation.docker.enable = true;
 
-    users.users.${config.my.username}.extraGroups = ["docker"];
+    users.users = lib.mapAttrs (_: _: {extraGroups = ["docker"];}) config.my.users;
     environment.systemPackages = [pkgs.docker-compose];
 
     my.home = {
@@ -17,11 +18,12 @@ _: {
   flake.nixosModules.solModule = {
     pkgs,
     config,
+    lib,
     ...
   }: {
     virtualisation.docker.enable = true;
 
-    users.users.${config.my.username}.extraGroups = ["docker"];
+    users.users = lib.mapAttrs (_: _: {extraGroups = ["docker"];}) config.my.users;
     environment.systemPackages = [pkgs.docker-compose];
 
     my.home = {

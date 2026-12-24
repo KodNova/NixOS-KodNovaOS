@@ -9,6 +9,7 @@
         self.nixosModules.solModule
         self.nixosModules.base
         self.nixosModules.home-manager
+        self.nixosModules.kodnova
         self.nixosModules.workstation
         self.nixosModules.impermanence
         self.nixosModules.gaming
@@ -24,6 +25,7 @@
         self.nixosModules.lunaModule
         self.nixosModules.base
         self.nixosModules.home-manager
+        self.nixosModules.kodnova
         self.nixosModules.workstation
         self.nixosModules.impermanence
         self.nixosModules.noctalia
@@ -37,6 +39,7 @@
         self.nixosModules.zpmModule
         self.nixosModules.base
         self.nixosModules.home-manager
+        self.nixosModules.kodnova
         self.nixosModules.server
         self.nixosModules.impermanence
       ];
