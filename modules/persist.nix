@@ -1,4 +1,7 @@
-_: {
+{lib, ...}: let
+  # The same paths for every user on the machine
+  forEachUser = config: paths: lib.mapAttrs (_: _: paths) config.my.users;
+in {
   flake.nixosModules = {
     workstation = {config, ...}: {
       environment.persistence."/persist" = {
@@ -22,7 +25,7 @@ _: {
           "/etc/machine-id"
         ];
 
-        users.${config.my.username} = {
+        users = forEachUser config {
           directories = [
             "Downloads"
             "Music"
@@ -175,7 +178,7 @@ _: {
 
     gaming = {config, ...}: {
       environment.persistence."/persist" = {
-        users.${config.my.username} = {
+        users = forEachUser config {
           directories = [
             #steam
             ".steam"
@@ -214,7 +217,7 @@ _: {
           "/etc/machine-id"
         ];
 
-        users.${config.my.username} = {
+        users = forEachUser config {
           directories = [
             "Downloads"
             "Music"
@@ -281,9 +284,49 @@ _: {
       };
     };
 
+    htpc = {config, ...}: {
+      environment.persistence."/persist" = {
+        hideMounts = false;
+        directories = [
+          "/var/log"
+          "/var/lib/bluetooth"
+          "/var/lib/nixos"
+          "/var/lib/systemd"
+          "/etc/NetworkManager/system-connections"
+          "/var/lib/NetworkManager"
+          "/var/lib/tailscale"
+          "/var/lib/flatpak"
+        ];
+        files = [
+          "/etc/machine-id"
+        ];
+
+        users = forEachUser config {
+          directories = [
+            #plex and other flatpaks
+            ".var/app"
+            ".local/share/flatpak"
+
+            #gnome settings
+            ".config/dconf"
+            {
+              directory = ".local/share/keyrings";
+              mode = "0700";
+            }
+
+            #volume and chosen audio output
+            ".local/state/wireplumber"
+
+            #firefox
+            ".config/mozilla"
+          ];
+        };
+      };
+    };
+
     solModule = {config, ...}: {
       environment.persistence."/persist" = {
-        users.${config.my.username} = {
+        users = forEachUser config {
           directories = [];
         };
       };
@@ -291,7 +334,7 @@ _: {
 
     lunaModule = {config, ...}: {
       environment.persistence."/persist" = {
-        users.${config.my.username} = {
+        users = forEachUser config {
           directories = [];
         };
       };
@@ -299,7 +342,7 @@ _: {
 
     zpmModule = {config, ...}: {
       environment.persistence."/persist" = {
-        users.${config.my.username} = {
+        users = forEachUser config {
           directories = [];
         };
       };

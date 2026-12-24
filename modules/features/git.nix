@@ -1,26 +1,6 @@
 _: {
-  flake.nixosModules.base = {
-    config,
-    pkgs,
-    ...
-  }: {
+  # Names and emails are set per person in modules/users/
+  flake.nixosModules.base = {pkgs, ...}: {
     environment.systemPackages = [pkgs.git pkgs.lazygit];
-    my.home = {
-      programs.git = {
-        enable = true;
-        settings = {
-          user.name = config.my.username;
-          user.email = config.my.email;
-          init.defaultBranch = "main";
-        };
-      };
-      programs.jujutsu = {
-        enable = true;
-        settings = {
-          user.name = config.my.username;
-          user.email = config.my.email;
-        };
-      };
-    };
   };
 }

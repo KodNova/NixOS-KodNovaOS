@@ -15,11 +15,17 @@ See [Installation Docs](https://github.com/KodNova/NixOS-KodNovaOS/blob/main/Doc
 - Sol (desktop) ✅
 - Luna (Laptop) ✅
 - Zpm (server) 🚧
+- Kino (HTPC) 🚧
 
 ## Modules
 - Workstation ✅
 - Gaming ✅
 - Homelab Server 🚧
+- HTPC 🚧
+
+## Users
+Each person has a module in `modules/users/`. Add one or more to a machine in
+`modules/fleet.nix`.
 
 
 

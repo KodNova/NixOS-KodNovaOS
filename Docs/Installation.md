@@ -184,3 +184,76 @@ Once the installation is complete, unmount your drives and reboot:
 ```bash
 reboot
 ```
+
+## kino
+
+> [!NOTE] **`kino`** uses a single unencrypted Btrfs disk. (Home theater PC)
+> Nobody has a password on it. It is managed as root over Tailscale SSH.
+
+### [kino] 1. Partitioning with Disko
+
+Set `device` in `disko/kino.nix` to the real drive, then:
+
+```bash
+sudo nix --extra-experimental-features "nix-command flakes" \
+ run github:nix-community/disko -- \
+ --mode disko ./disko/kino.nix
+```
+
+Compare the kernel modules in `modules/machines/kino.nix` with the output of
+`nixos-generate-config --show-hardware-config --root /mnt`.
+
+### [kino] 2. Btrfs Subvolume Setup
+
+```bash
+sudo mkdir /btrfs-tmp
+sudo mount -o subvolid=5 /dev/disk/by-label/kino /btrfs-tmp
+sudo btrfs subvolume create /btrfs-tmp/@blank-tmp
+sudo btrfs subvolume snapshot -r /btrfs-tmp/@blank-tmp /btrfs-tmp/@blank
+sudo btrfs subvolume delete /btrfs-tmp/@blank-tmp
+sudo umount /btrfs-tmp
+```
+
+### [kino] 3. Tailscale Key
+
+Without this there is no way to log in. Create a one-time auth key in the
+Tailscale admin console and save it on the new disk. Never commit it.
+
+```bash
+sudo install -m 600 /dev/null /mnt/persist/tailscale-authkey
+sudo nano /mnt/persist/tailscale-authkey
+```
+
+Use a network cable for the first boot. For Wi-Fi, first copy a NetworkManager
+connection file to `/mnt/persist/etc/NetworkManager/system-connections/`, owned
+by root with mode 600.
+
+### [kino] 4. System Installation
+
+```bash
+sudo nixos-install --no-root-password --flake .#kino
+reboot
+```
+
+### [kino] 5. Finalize
+
+In the Tailscale admin console, turn off key expiry for `kino`, or it will lock
+you out when the key expires. The tailnet's SSH rules must allow you to log in
+as `root`.
+
+Then install Plex from another machine. It shows up in the GNOME app list:
+
+```bash
+ssh root@kino
+rm /persist/tailscale-authkey
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install flathub tv.plex.PlexDesktop
+```
+
+A keyboard and mouse are needed once, to sign in to Plex.
+
+### [kino] Updating
+
+```bash
+nixos-rebuild switch --flake .#kino --target-host root@kino
+```

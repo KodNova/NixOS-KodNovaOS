@@ -1,7 +1,7 @@
 # NixOS-KodNovaOS
 
-Personal NixOS flake for three machines: `luna` (laptop), `sol` (desktop) and
-`zpm` (server). Read `README.md` first for the structure and roadmap, and
+Personal NixOS flake for four machines: `luna` (laptop), `sol` (desktop), `zpm`
+(server) and `kino` (home theater PC). Read `README.md` first for the structure and roadmap, and
 `Docs/Installation.md` before touching disks or installs.
 
 ## This repo is public
@@ -23,11 +23,15 @@ git history. This covers code, comments, docs and commit messages.
 - Every `.nix` file under `modules/` is imported automatically (import-tree).
   Files add to shared modules through `flake.nixosModules.<name>`.
 - `modules/fleet.nix` decides which modules each machine gets. `base` goes to
-  all of them, `workstation` to `luna` and `sol`, `server` to `zpm`.
+  all of them, `workstation` to `luna` and `sol`, `server` to `zpm`,
+  `htpc` to `kino`.
 - `<host>Module` holds settings for one machine.
-- Home-manager settings go through `my.home`.
+- `modules/users/<name>.nix` holds everything specific to one person. A machine
+  can have several. `kino` has only `tv`, which has no password or sudo.
+- Home-manager settings for every user go through `my.home`, for one user through
+  `my.users.<name>.home`.
 - `modules/features/ai/instructions.md` is the source of the user's global agent
-  instructions, installed on every machine. It is not about this repo; edit it
+  instructions, installed on every machine with the `kodnova` module. It is not about this repo; edit it
   only when asked.
 
 ## Gotchas
