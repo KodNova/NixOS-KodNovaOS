@@ -1,0 +1,14 @@
+# Who can decrypt which file in secrets/. Public keys only; safe to commit.
+# After changing a list, run `sops updatekeys <file>` (see Docs/Secrets.md).
+keys:
+  # personal key for editing: /persist/home/kodnova/.config/sops/age/keys.txt
+  - &kodnova age1ydw4s44u9y79tjhzvlwpgwqt393ul5pe5jm85qz7se087pg5fpzq58mwhj
+  # host keys: ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub
+  - &sol age19v5p44lxn9ckq2h6ng2e3heqlwthgl3qt264twf7xcze4q96ccaszscg0e
+
+creation_rules:
+  - path_regex: secrets/common\.yaml$
+    key_groups:
+      - age:
+          - *kodnova
+          - *sol

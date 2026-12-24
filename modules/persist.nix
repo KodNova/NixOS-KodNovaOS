@@ -160,6 +160,10 @@ _: {
               mode = "0700";
             }
             {
+              directory = ".config/sops";
+              mode = "0700";
+            }
+            {
               directory = ".local/share/keyrings";
               mode = "0700";
             }
