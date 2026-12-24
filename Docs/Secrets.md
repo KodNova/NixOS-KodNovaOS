@@ -11,24 +11,28 @@ file path, never the secret, so nothing secret reaches `/nix/store`.
 
 ## Keys
 
-- **Your key** is for editing. It lives at
-  `/persist/home/kodnova/.config/sops/age/keys.txt`, which shows up as
-  `~/.config/sops/age/keys.txt` on workstations. Keep a backup copy in your
-  password manager: lose it and you can only edit as root on a machine
-  (see below).
+- **Your key** is for editing. It is kept only in Bitwarden (secure note
+  `sops-age-key`), never on disk, so someone who gets into a machine can't
+  use it to read other machines' secrets. Lose it and you can only edit as
+  root on a machine (see below).
 - **Host keys** belong to each machine: its `/etc/ssh/ssh_host_ed25519_key`,
   converted to an age key. A machine can only read files that list its key.
 
 ## Editing
 
-Run these from the repo root.
+Run these from the repo root. First load your key for this terminal only:
+copy the `AGE-SECRET-KEY-1…` line from Bitwarden and paste it at the prompt.
+`read -s` keeps it hidden and out of your (persisted) shell history. Never
+paste the key directly into a command.
 
     nix develop
+    read -s SOPS_AGE_KEY && export SOPS_AGE_KEY
     sops secrets/common.yaml        # opens decrypted, re-encrypts on save
 
-To change your login password:
+The key is gone once you close the terminal.
 
-    nix develop
+To change your login password (with the key loaded as above):
+
     mkpasswd -m yescrypt             # type the new password, copy the hash
     sops secrets/common.yaml         # replace the user-password value
 
