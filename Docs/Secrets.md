@@ -7,7 +7,7 @@ file path, never the secret, so nothing secret reaches `/nix/store`.
 
 | File                 | Who can read it | Holds               |
 | -------------------- | --------------- | ------------------- |
-| `secrets/common.yaml` | you, sol        | `user-password` hash |
+| `secrets/common.yaml` | you, sol, luna  | `user-password` hash |
 
 ## Keys
 
@@ -47,20 +47,24 @@ If your own key is lost, a machine's host key also works (as root):
 
 ## Adding a machine
 
-1. The machine needs an SSH host key. One is created when
-   `services.openssh.enable = true`, and it must be persisted (`/etc/ssh` in
-   `modules/persist.nix`).
-2. On that machine, print its age key:
+1. The machine needs a persisted SSH host key (`/etc/ssh` in
+   `modules/persist.nix`). One is created when `services.openssh.enable =
+   true`. With SSH off (like luna), create it without a passphrase:
 
-       nix develop --command sh -c 'ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub'
+       sudo ssh-keygen -t ed25519 -N "" -f /persist/etc/ssh/ssh_host_ed25519_key
+
+2. Print its public key, `cat /persist/etc/ssh/ssh_host_ed25519_key.pub`, and
+   convert it to an age key on any machine with the repo:
+
+       echo '<the ssh-ed25519 line>' | nix develop --command ssh-to-age
 
 3. On a machine that can already decrypt, add the key to `.sops.yaml`
-   (under `keys:` and in each file's list it should read), then run:
+   (under `keys:` and in each file's list it should read), then run
+   `rekey-secrets` inside `nix develop`. It asks for your key and
+   re-encrypts every file in `secrets/` for the new lists.
 
-       nix develop --command sops updatekeys secrets/common.yaml
-
-4. In that machine's module, declare the secret and use it, as sol does in
-   `modules/features/secrets.nix` and `modules/users.nix`.
+4. In that machine's module, declare the secret and use it, as the
+   workstations do in `modules/features/secrets.nix` and `modules/users.nix`.
 5. Commit, pull, rebuild.
 
 ## Lockout warning

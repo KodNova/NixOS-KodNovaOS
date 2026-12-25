@@ -11,7 +11,7 @@ git history. This covers code, comments, docs and commit messages.
 
 - Never add passwords, password hashes, private keys, tokens or API keys in
   plain text. Secrets go through sops-nix (see Secrets below). The hashes
-  still in `modules/users.nix` for `luna` and `zpm` are placeholders waiting
+  still in `modules/users.nix` for `zpm` are placeholders waiting
   to move to sops, not a pattern to copy.
 - Ask before adding personal details: real names, private emails, locations,
   public IPs, private hostnames, or details of internal services.
@@ -36,7 +36,7 @@ sops-nix with age keys. Read `Docs/Secrets.md` before touching any of it.
 
 - Encrypted files live in `secrets/`, and `.sops.yaml` lists which keys can
   read each one. Machines decrypt at boot with their SSH host key into
-  `/run/secrets` (RAM). Only `sol` uses sops so far.
+  `/run/secrets` (RAM). `sol` and `luna` use sops; `zpm` does not yet.
 - You can't read or change secret values. The editing key is only in the
   user's Bitwarden, never on disk. Don't ask the user to paste a secret or
   the key into chat: hand them the `sops` steps from `Docs/Secrets.md`.
