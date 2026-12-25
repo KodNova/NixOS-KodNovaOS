@@ -20,21 +20,25 @@ file path, never the secret, so nothing secret reaches `/nix/store`.
 
 ## Editing
 
-Run these from the repo root. First load your key for this terminal only:
-copy the `AGE-SECRET-KEY-1…` line from Bitwarden and paste it at the prompt.
-`read -s` keeps it hidden and out of your (persisted) shell history. Never
-paste the key directly into a command.
+Run these from the repo root:
 
     nix develop
-    read -s SOPS_AGE_KEY && export SOPS_AGE_KEY
-    sops secrets/common.yaml        # opens decrypted, re-encrypts on save
+    edit-secrets                     # or: edit-secrets secrets/<file>.yaml
 
-The key is gone once you close the terminal.
+`edit-secrets` asks for your key: paste the `AGE-SECRET-KEY-1…` line from
+Bitwarden. It stays hidden, out of your shell history, and is gone when the
+editor closes. Then the file opens decrypted, and it is re-encrypted when you
+save. Always edit through it (or `sops`); opening the file directly only shows
+`ENC[...]`. Never paste the key directly into a command.
 
-To change your login password (with the key loaded as above):
+To change your login password:
 
+    nix develop
     mkpasswd -m yescrypt             # type the new password, copy the hash
-    sops secrets/common.yaml         # replace the user-password value
+    edit-secrets                     # replace the user-password value
+
+Then rebuild, and test the new password with `su - kodnova` while still
+logged in.
 
 If your own key is lost, a machine's host key also works (as root):
 
