@@ -1,18 +1,18 @@
 # Per-machine passwords and groups. The accounts are in modules/users/.
 _: {
   flake.nixosModules = {
-    solModule = {
+    solModule = {config, ...}: {
       users.users.kodnova = {
-        # WARN: placeholder password
-        hashedPassword = "$y$j9T$aK/y4/XGb2iKqAEyjyXI70$yLczsgiS6cWz/U6JMlPHa2OVyYTnY52hmOGBx8s42cB";
+        # decrypted from secrets/common.yaml by sops-nix
+        hashedPasswordFile = config.sops.secrets.user-password.path;
         extraGroups = ["networkmanager" "wheel" "scanner" "lp" "libvirtd" "video" "render" "input"];
       };
     };
 
-    lunaModule = {
+    lunaModule = {config, ...}: {
       users.users.kodnova = {
-        # WARN: placeholder password
-        hashedPassword = "$y$j9T$aK/y4/XGb2iKqAEyjyXI70$yLczsgiS6cWz/U6JMlPHa2OVyYTnY52hmOGBx8s42cB";
+        # decrypted from secrets/common.yaml by sops-nix
+        hashedPasswordFile = config.sops.secrets.user-password.path;
         extraGroups = ["networkmanager" "wheel" "lp" "libvirtd" "video" "render"];
       };
     };
