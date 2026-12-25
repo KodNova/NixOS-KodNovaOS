@@ -12,8 +12,9 @@
       };
     };
 
-    # Only sol reads secrets so far. To add a machine, see Docs/Secrets.md.
-    solModule = _: {
+    # Workstations (sol, luna) read secrets/common.yaml. To add a machine,
+    # see Docs/Secrets.md.
+    workstation = _: {
       sops.secrets.user-password.neededForUsers = true;
     };
   };
