@@ -94,6 +94,12 @@ _: {
             ".config/t3code-v2"
             ".cache/t3code"
 
+            #gh (login record; the token itself is in the keyring)
+            {
+              directory = ".config/gh";
+              mode = "0700";
+            }
+
             #lazygit
             ".local/state/lazygit"
             ".config/lazygit"
