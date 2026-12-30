@@ -36,6 +36,13 @@ _: {
         enable = true;
         ports = [2222];
         openFirewall = false;
+        # Kept here instead of persisting /etc/ssh, which would hide sshd_config
+        hostKeys = [
+          {
+            path = "/persist/etc/ssh/ssh_host_ed25519_key";
+            type = "ed25519";
+          }
+        ];
         settings = {
           PermitRootLogin = "without-password";
           PasswordAuthentication = true;

@@ -213,7 +213,6 @@ in {
           # images and containers; real data belongs on /mnt/pool1
           "/var/lib/docker"
           "/var/lib/flatpak"
-          "/etc/ssh"
         ];
         files = [
           "/etc/machine-id"
