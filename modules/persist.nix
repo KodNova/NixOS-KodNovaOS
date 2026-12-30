@@ -210,6 +210,8 @@ in {
           "/var/db/sudo"
           "/srv"
           "/var/lib/tailscale"
+          # images and containers; real data belongs on /mnt/pool1
+          "/var/lib/docker"
           "/var/lib/flatpak"
           "/etc/ssh"
         ];
