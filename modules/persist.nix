@@ -303,6 +303,9 @@ in {
 
         users = forEachUser config {
           directories = [
+            # NOTE: Downloads is left out on purpose, so it is wiped on boot
+            "Documents"
+
             #plex and other flatpaks
             ".var/app"
             ".local/share/flatpak"
