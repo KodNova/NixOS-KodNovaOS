@@ -28,6 +28,7 @@ _: {
         };
 
         zsh.shellAliases = {
+          repo = "/repos";
           nc = "/repos/NixOS-KodNovaOS";
           fleet = "vim /repos/NixOS-KodNovaOS/modules/fleet.nix";
           keep = "vim /repos/NixOS-KodNovaOS/modules/persist.nix";
