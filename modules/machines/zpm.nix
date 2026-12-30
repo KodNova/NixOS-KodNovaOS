@@ -22,8 +22,34 @@ _: {
       };
 
       initrd = {
-        availableKernelModules = ["xhci_pci" "ahci" "nvme" "usbhid" "sd_mod"];
+        # e1000e is the network card
+        availableKernelModules = ["xhci_pci" "ahci" "nvme" "usbhid" "sd_mod" "e1000e"];
         kernelModules = [];
+
+        # The disk passphrase can also be typed over SSH
+        network = {
+          enable = true;
+          ssh = {
+            enable = true;
+            port = 2223;
+            # NOTE: made by hand with ssh-keygen before the first rebuild. It ends
+            # up on the unencrypted boot partition, so never use it elsewhere.
+            hostKeys = ["/persist/etc/ssh/initrd_ssh_host_ed25519_key"];
+            authorizedKeys = [
+              "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILcG+76OzpxIYDw08vAUchLg3FPAVHpZehT3rgIVrB33"
+              "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIqc7wLfqoiZh+PgjiU7cgHKZNmVuoOGJmssd2g6HzgS"
+            ];
+          };
+        };
+        systemd = {
+          network.networks."10-wired" = {
+            matchConfig.Name = "en*";
+            networkConfig.DHCP = "yes";
+          };
+          # Only asks for the passphrase, no shell
+          users.root.shell = "/bin/systemd-tty-ask-password-agent";
+        };
+
         # One typed passphrase opens all three; nothing is stored on the machine.
         # A missing hard drive only delays boot by the timeout.
         luks.devices = {
