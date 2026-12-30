@@ -244,7 +244,7 @@ in {
             ".local/state/opencode"
 
             #lazygit
-            "./local/state/lazygit"
+            ".local/state/lazygit"
             ".config/lazygit"
 
             #syncthing
