@@ -22,18 +22,29 @@ _: {
       };
 
       initrd = {
-        # replace with the output of nixos-generate-config on the server
         availableKernelModules = ["xhci_pci" "ahci" "nvme" "usbhid" "sd_mod"];
         kernelModules = [];
+        # One typed passphrase opens all three; nothing is stored on the machine.
+        # A missing hard drive only delays boot by the timeout.
         luks.devices = {
           "crypt1".device = "/dev/disk/by-id/nvme-eui.002538d61141ea07-part2";
-          "crypt-hdd2".device = "/dev/disk/by-id/ata-WDC_WD20EZRZ-00Z5HB0_WD-WCC4M6PN8U5K-part1";
-          "crypt-hdd4".device = "/dev/disk/by-id/ata-WDC_WD40EFAX-68JH4N0_WD-WX61DC9K7AL7-part1";
+          "crypt-hdd2" = {
+            device = "/dev/disk/by-id/ata-WDC_WD20EZRZ-00Z5HB0_WD-WCC4M6PN8U5K-part1";
+            crypttabExtraOpts = ["x-systemd.device-timeout=30s"];
+          };
+          "crypt-hdd4" = {
+            device = "/dev/disk/by-id/ata-WDC_WD40EFAX-68JH4N0_WD-WX61DC9K7AL7-part1";
+            crypttabExtraOpts = ["x-systemd.device-timeout=30s"];
+          };
         };
       };
-      kernelModules = ["kvm-intel"]; # kvm-amd if AMD
+      kernelModules = ["kvm-intel"];
       extraModulePackages = [];
     };
+
+    # Containers keep their data on the pool. Without it Docker doesn't start, so
+    # they never write to an empty folder.
+    systemd.services.docker.unitConfig.RequiresMountsFor = ["/mnt/pool1"];
 
     fileSystems = {
       "/" = {
@@ -67,12 +78,12 @@ _: {
       "/mnt/pool1" = {
         device = "/dev/mapper/crypt-hdd4";
         fsType = "btrfs";
-        options = ["subvol=@pool1" "compress=zstd" "noatime" "nofail"];
+        options = ["subvol=@pool1" "compress=zstd" "noatime" "nofail" "x-systemd.device-timeout=60s"];
       };
       "/mnt/pool1-snapshots" = {
         device = "/dev/mapper/crypt-hdd4";
         fsType = "btrfs";
-        options = ["subvol=@snapshots" "compress=zstd" "noatime" "nofail"];
+        options = ["subvol=@snapshots" "compress=zstd" "noatime" "nofail" "x-systemd.device-timeout=60s"];
       };
     };
 
