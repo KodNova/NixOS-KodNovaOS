@@ -1,6 +1,7 @@
 _: {
   flake.nixosModules.base = _: {
     nixpkgs.config.allowUnfree = true;
+    users.mutableUsers = false;
     nix.settings = {
       experimental-features = ["nix-command" "flakes"];
     };

@@ -9,15 +9,21 @@
     ];
 
     options.my = {
-      username = lib.mkOption {
-        type = lib.types.str;
-      };
-      email = lib.mkOption {
-        type = lib.types.str;
-      };
+      # Home-manager settings every user on the machine gets
       home = lib.mkOption {
         type = lib.types.deferredModule;
         default = {};
+      };
+      # One entry per person, set by their module in modules/users/
+      users = lib.mkOption {
+        default = {};
+        type = lib.types.attrsOf (lib.types.submodule {
+          options.home = lib.mkOption {
+            type = lib.types.deferredModule;
+            default = {};
+            description = "Home-manager settings only this user gets.";
+          };
+        });
       };
     };
 
@@ -28,10 +34,12 @@
         backupFileExtension = "backup";
       };
 
-      home-manager.users.${config.my.username} = {
-        imports = [config.my.home];
-        home.stateVersion = "25.11";
-      };
+      home-manager.users =
+        lib.mapAttrs (_: user: {
+          imports = [config.my.home user.home];
+          home.stateVersion = "25.11";
+        })
+        config.my.users;
     };
   };
 }

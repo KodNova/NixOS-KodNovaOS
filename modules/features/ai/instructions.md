@@ -38,7 +38,15 @@ Don't do these unless the user explicitly asks:
 - Merging into or rebasing onto `main`.
 - Rewriting history that existed before your session. Amending or squashing
   your own unpushed commits is fine.
-- Deleting branches or removing worktrees.
+- Deleting branches or removing worktrees, except the clean-up below.
+
+### Clean up after a merge
+
+When the user asks you to merge a branch, delete that branch and its worktree
+once everything on it is in `main` and the worktree has no uncommitted or
+untracked files. Use `git branch -d` and `git worktree remove`, never the forced
+versions. If anything on it isn't in `main`, say what and ask first. Leave other
+branches alone, and ask before deleting branches on GitHub.
 
 ### Never discard work
 
