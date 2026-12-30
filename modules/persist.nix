@@ -249,6 +249,30 @@ in {
             ".local/share/opentui"
             ".local/state/opencode"
 
+            #claude-code
+            {
+              directory = ".claude";
+              mode = "0700";
+            }
+
+            #codex
+            {
+              directory = ".codex";
+              mode = "0700";
+            }
+
+            #t3code
+            {
+              directory = ".t3";
+              mode = "0700";
+            }
+
+            #gh
+            {
+              directory = ".config/gh";
+              mode = "0700";
+            }
+
             #lazygit
             ".local/state/lazygit"
             ".config/lazygit"
@@ -286,6 +310,8 @@ in {
           ];
           files = [
             ".zsh_history"
+            #claude-code
+            ".claude.json"
           ];
         };
       };

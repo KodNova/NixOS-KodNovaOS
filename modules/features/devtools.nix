@@ -41,4 +41,38 @@ _: {
       })
     ];
   };
+
+  # T3 runs here without a desktop, used from the other machines over Tailscale
+  flake.nixosModules.server = {
+    pkgs,
+    lib,
+    ...
+  }: {
+    environment.systemPackages = [
+      pkgs.opencode
+      pkgs.claude-code
+      pkgs.codex
+      pkgs.gh
+      pkgs.t3code
+    ];
+
+    users.users.kodnova.linger = true; # start at boot, not at login
+    systemd.user.services.t3code = {
+      description = "T3 Code server";
+      wantedBy = ["default.target"];
+      unitConfig.ConditionUser = "kodnova";
+      environment = {
+        # Agents need the same commands as a normal shell
+        PATH = lib.mkForce "/run/wrappers/bin:/etc/profiles/per-user/%u/bin:/run/current-system/sw/bin";
+        GIT_SSH_COMMAND = "ssh -i ~/.ssh/t3Key -o IdentitiesOnly=yes";
+      };
+      serviceConfig = {
+        # NOTE: not a store path, so a rebuild doesn't stop running agents
+        ExecStart = "/run/current-system/sw/bin/t3 serve --host 0.0.0.0 --port 3773 /repos";
+        Restart = "on-failure";
+        RestartSec = 5;
+      };
+    };
+    networking.firewall.interfaces.tailscale0.allowedTCPPorts = [3773];
+  };
 }
