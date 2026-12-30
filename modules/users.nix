@@ -17,10 +17,10 @@ _: {
       };
     };
 
-    zpmModule = {
+    zpmModule = {config, ...}: {
       users.users.kodnova = {
-        # WARN: placeholder password
-        hashedPassword = "$y$j9T$aK/y4/XGb2iKqAEyjyXI70$yLczsgiS6cWz/U6JMlPHa2OVyYTnY52hmOGBx8s42cB";
+        # decrypted from secrets/common.yaml by sops-nix
+        hashedPasswordFile = config.sops.secrets.user-password.path;
         extraGroups = ["networkmanager" "wheel" "docker" "lp" "libvirtd" "video" "render"];
       };
     };

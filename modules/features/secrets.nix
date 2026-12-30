@@ -12,9 +12,13 @@
       };
     };
 
-    # Workstations (sol, luna) read secrets/common.yaml. To add a machine,
+    # sol, luna and zpm read secrets/common.yaml. To add a machine,
     # see Docs/Secrets.md.
     workstation = _: {
+      sops.secrets.user-password.neededForUsers = true;
+    };
+
+    server = _: {
       sops.secrets.user-password.neededForUsers = true;
     };
   };

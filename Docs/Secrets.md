@@ -7,7 +7,7 @@ file path, never the secret, so nothing secret reaches `/nix/store`.
 
 | File                 | Who can read it | Holds               |
 | -------------------- | --------------- | ------------------- |
-| `secrets/common.yaml` | you, sol, luna  | `user-password` hash |
+| `secrets/common.yaml` | you, sol, luna, zpm | `user-password` hash |
 
 ## Keys
 
