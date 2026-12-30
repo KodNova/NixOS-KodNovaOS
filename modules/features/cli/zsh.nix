@@ -77,7 +77,7 @@ _: {
 
           #ssh
           fireplace = "ssh comrade@100.72.122.3";
-          zpm = "echo coming soon";
+          zpm = "ssh kodnova@zpm";
           kino = "ssh root@kino";
           xavier = "ssh bobj@100.95.133.66";
 
