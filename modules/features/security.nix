@@ -34,6 +34,13 @@ _: {
     };
 
     zpmModule = {
+      # SSH is only reachable over the tailnet, so join it on the first boot
+      services.tailscale = {
+        # NOTE: put there by hand at install, only read on the first login
+        authKeyFile = "/persist/tailscale-authkey";
+        extraUpFlags = ["--ssh"];
+      };
+
       networking.firewall = {
         enable = true;
         # NOTE: [ombi, audibookshelf, plex, syncthing web gui, netdata, ts files, overseerr,]
