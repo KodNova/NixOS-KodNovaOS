@@ -207,18 +207,15 @@ in {
         directories = [
           "/etc/nixos"
           "/var/log"
-          "/var/lib/bluetooth"
           "/var/lib/nixos"
           "/var/lib/systemd"
           "/etc/NetworkManager/system-connections"
           "/var/lib/NetworkManager"
-          "/etc/secureboot"
           "/var/db/sudo"
           "/srv"
           "/var/lib/tailscale"
           # images and containers; real data belongs on /mnt/pool1
           "/var/lib/docker"
-          "/var/lib/flatpak"
         ];
         files = [
           "/etc/machine-id"
@@ -226,21 +223,12 @@ in {
 
         users = forEachUser config {
           directories = [
-            "Downloads"
-            "Music"
-            "Pictures"
             "Documents"
-            "Videos"
             "scripts"
 
-            #flatpak & nix & AppImage
-            ".local/share/flatpak"
-            ".cache/flatpak"
+            #nix
             ".local/state/nix"
             ".cache/nix"
-            "AppImages"
-            ".cache/appimage-run"
-            ".var/app"
 
             #opencode
             ".config/opencode"
@@ -276,12 +264,6 @@ in {
             #lazygit
             ".local/state/lazygit"
             ".config/lazygit"
-
-            #syncthing
-            ".config/syncthing"
-
-            #firefox
-            ".config/mozilla"
 
             #fastfetch
             ".cache/fastfetch"
