@@ -47,6 +47,8 @@ _: {
         allowedTCPPorts = [3579 13378 32400 8384 19999 30033 5055 9696 7878 8989];
         # NOTE: [ts voice]
         allowedUDPPorts = [9987];
+        # Tailscale's access rules decide who can reach what over the tailnet
+        trustedInterfaces = ["tailscale0"];
       };
     };
   };
