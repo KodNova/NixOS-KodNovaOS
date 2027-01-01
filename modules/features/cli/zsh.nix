@@ -49,7 +49,7 @@ _: {
     solModule = _: {
       my.home = {
         programs.zsh.shellAliases = {
-          luna = "ssh luna";
+          luna = "ssh 100.89.237.14";
         };
       };
     };
@@ -57,8 +57,8 @@ _: {
     lunaModule = _: {
       my.home = {
         programs.zsh.shellAliases = {
-          sol = "ssh sol";
-          solway = "waypipe ssh -t -p 2222 sol zellij -l welcome";
+          sol = "ssh 100.116.22.124";
+          solway = "waypipe ssh -t -p 2222 100.116.22.124 zellij -l welcome";
 
           batt-full = "echo 100 | sudo tee /sys/class/power_supply/BAT0/charge_control_end_threshold";
           batt-limit = "echo 80 | sudo tee /sys/class/power_supply/BAT0/charge_control_end_threshold";
@@ -75,9 +75,10 @@ _: {
           mpvhw = "mpv --hwdec=vaapi";
 
           #ssh
-          fireplace = "ssh comrade@fireplace";
+          fireplace = "ssh comrade@100.72.122.3";
           zpm = "ssh kodnova@zpm";
           kino = "ssh root@kino";
+          xavier = "ssh bobj@100.95.133.66";
 
           #vpn
           vpnca = "sudo tailscale up --exit-node=ca-mtr-wg-001.mullvad.ts.net";
