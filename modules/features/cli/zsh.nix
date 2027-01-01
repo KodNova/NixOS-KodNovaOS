@@ -70,7 +70,6 @@ _: {
       my.home = {
         programs.zsh.shellAliases = {
           odin = "/repos/odin/";
-          H = "start-hyprland";
           N = "niri";
           mpvhw = "mpv --hwdec=vaapi";
 
