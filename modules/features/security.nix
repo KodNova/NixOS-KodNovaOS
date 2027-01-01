@@ -43,10 +43,8 @@ _: {
 
       networking.firewall = {
         enable = true;
-        # NOTE: [ombi, audibookshelf, plex, syncthing web gui, netdata, ts files, overseerr,]
-        allowedTCPPorts = [3579 13378 32400 8384 19999 30033 5055 9696 7878 8989];
-        # NOTE: [ts voice]
-        allowedUDPPorts = [9987];
+        # Docker opens its published ports itself, so they aren't covered here
+        allowedTCPPorts = [32400];
         # Tailscale's access rules decide who can reach what over the tailnet
         trustedInterfaces = ["tailscale0"];
       };

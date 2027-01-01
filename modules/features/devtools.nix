@@ -73,6 +73,5 @@ _: {
         RestartSec = 5;
       };
     };
-    networking.firewall.interfaces.tailscale0.allowedTCPPorts = [3773];
   };
 }
