@@ -23,8 +23,6 @@ _: {
       pkgs.opencode-desktop
       pkgs.claude-code
       pkgs.codex
-      # T3 bundles its own gh, but only on its own PATH
-      pkgs.gh
       # Wrap T3 so its git calls use ~/.ssh/t3Key however it is launched
       (pkgs.symlinkJoin {
         name = "t3code-${t3code.version}";
@@ -52,7 +50,6 @@ _: {
       pkgs.opencode
       pkgs.claude-code
       pkgs.codex
-      pkgs.gh
       pkgs.t3code
     ];
 
