@@ -97,12 +97,6 @@ in {
             ".config/t3code-v2"
             ".cache/t3code"
 
-            #gh (login record; the token itself is in the keyring)
-            {
-              directory = ".config/gh";
-              mode = "0700";
-            }
-
             #lazygit
             ".local/state/lazygit"
             ".config/lazygit"
@@ -207,17 +201,15 @@ in {
         directories = [
           "/etc/nixos"
           "/var/log"
-          "/var/lib/bluetooth"
           "/var/lib/nixos"
           "/var/lib/systemd"
           "/etc/NetworkManager/system-connections"
           "/var/lib/NetworkManager"
-          "/etc/secureboot"
           "/var/db/sudo"
           "/srv"
           "/var/lib/tailscale"
-          "/var/lib/flatpak"
-          "/etc/ssh"
+          # images and containers; real data belongs on /mnt/pool1
+          "/var/lib/docker"
         ];
         files = [
           "/etc/machine-id"
@@ -225,21 +217,12 @@ in {
 
         users = forEachUser config {
           directories = [
-            "Downloads"
-            "Music"
-            "Pictures"
             "Documents"
-            "Videos"
             "scripts"
 
-            #flatpak & nix & AppImage
-            ".local/share/flatpak"
-            ".cache/flatpak"
+            #nix
             ".local/state/nix"
             ".cache/nix"
-            "AppImages"
-            ".cache/appimage-run"
-            ".var/app"
 
             #opencode
             ".config/opencode"
@@ -248,15 +231,27 @@ in {
             ".local/share/opentui"
             ".local/state/opencode"
 
+            #claude-code
+            {
+              directory = ".claude";
+              mode = "0700";
+            }
+
+            #codex
+            {
+              directory = ".codex";
+              mode = "0700";
+            }
+
+            #t3code
+            {
+              directory = ".t3";
+              mode = "0700";
+            }
+
             #lazygit
-            "./local/state/lazygit"
+            ".local/state/lazygit"
             ".config/lazygit"
-
-            #syncthing
-            ".config/syncthing"
-
-            #firefox
-            ".config/mozilla"
 
             #fastfetch
             ".cache/fastfetch"
@@ -285,6 +280,8 @@ in {
           ];
           files = [
             ".zsh_history"
+            #claude-code
+            ".claude.json"
           ];
         };
       };

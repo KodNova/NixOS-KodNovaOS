@@ -7,7 +7,7 @@ file path, never the secret, so nothing secret reaches `/nix/store`.
 
 | File                 | Who can read it | Holds               |
 | -------------------- | --------------- | ------------------- |
-| `secrets/common.yaml` | you, sol, luna  | `user-password` hash |
+| `secrets/common.yaml` | you, sol, luna, zpm | `user-password` hash, `github-token`, `t3-key` (SSH key) |
 
 ## Keys
 
@@ -39,6 +39,26 @@ To change your login password:
 
 Then rebuild, and test the new password with `su - kodnova` while still
 logged in.
+
+To set or replace the GitHub token (one token for every machine, used by `gh`,
+T3 Code and the agents; `modules/features/github.nix`):
+
+1. On GitHub: Settings > Developer settings > Fine-grained tokens. Choose all
+   repositories, with read and write access to Contents, Pull requests, Issues
+   and Workflows, and read access to Actions and Commit statuses.
+2. Run `edit-secrets` and set `github-token: <the token>`.
+3. Commit, then pull and rebuild on each machine.
+
+Don't also save a token in T3 Code's settings or run `gh auth login`. Either one
+overrides this token on that machine.
+
+`t3-key` is the private SSH key T3 Code uses for git. It spans several lines, so
+it needs a `|` and every line indented:
+
+    t3-key: |
+        -----BEGIN OPENSSH PRIVATE KEY-----
+        ...
+        -----END OPENSSH PRIVATE KEY-----
 
 If your own key is lost, a machine's host key also works (as root):
 

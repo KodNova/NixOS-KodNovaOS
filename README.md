@@ -14,7 +14,7 @@ See [Installation Docs](https://github.com/KodNova/NixOS-KodNovaOS/blob/main/Doc
 ## Host
 - Sol (desktop) ✅
 - Luna (Laptop) ✅
-- Zpm (server) 🚧
+- Zpm (server) ✅
 - Kino (HTPC) 🚧
 
 ## Modules
@@ -33,4 +33,4 @@ Each person has a module in `modules/users/`. Add one or more to a machine in
 Managed with [sops-nix](https://github.com/Mic92/sops-nix). Secrets are committed encrypted and each host decrypts them at boot with its own SSH host key. See [Secrets Docs](https://github.com/KodNova/NixOS-KodNovaOS/blob/main/Docs/Secrets.md)
 - Sol ✅
 - Luna ✅
-- Zpm 🚧
+- Zpm ✅

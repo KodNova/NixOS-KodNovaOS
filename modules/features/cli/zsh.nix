@@ -70,14 +70,12 @@ _: {
       my.home = {
         programs.zsh.shellAliases = {
           odin = "/repos/odin/";
-          repo = "/repos";
-          H = "start-hyprland";
           N = "niri";
           mpvhw = "mpv --hwdec=vaapi";
 
           #ssh
           fireplace = "ssh comrade@100.72.122.3";
-          zpm = "echo coming soon";
+          zpm = "ssh kodnova@zpm";
           kino = "ssh root@kino";
           xavier = "ssh bobj@100.95.133.66";
 

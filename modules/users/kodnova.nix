@@ -9,6 +9,9 @@ _: {
       shell = pkgs.zsh;
     };
 
+    # Git repos live here on every machine
+    systemd.tmpfiles.rules = ["d /repos 0755 kodnova users -"];
+
     my.users.kodnova.home = {
       programs = {
         git = {
@@ -28,6 +31,7 @@ _: {
         };
 
         zsh.shellAliases = {
+          repo = "/repos";
           nc = "/repos/NixOS-KodNovaOS";
           fleet = "vim /repos/NixOS-KodNovaOS/modules/fleet.nix";
           keep = "vim /repos/NixOS-KodNovaOS/modules/persist.nix";

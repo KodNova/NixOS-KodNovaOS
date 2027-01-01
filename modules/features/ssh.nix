@@ -1,9 +1,5 @@
 _: {
   flake.nixosModules = {
-    workstation = {pkgs, ...}: {
-      environment.systemPackages = [pkgs.waypipe];
-    };
-
     # NOTE: openssh on 2222 for waypipe (Tailscale SSH lacks -R forwarding),
     # reachable only over the tailnet
     solModule = _: {
@@ -19,29 +15,27 @@ _: {
       networking.firewall.interfaces.tailscale0.allowedTCPPorts = [2222];
     };
 
-    lunaModule = _: {
-      services.openssh = {
-        enable = false;
-        ports = [2222];
-        settings = {
-          PermitRootLogin = "without-password";
-          PasswordAuthentication = true;
-        };
-      };
-    };
-
-    server = _: {
+    server = {config, ...}: {
       services.openssh = {
         # WARN:ssh enabled, reachable only over the tailnet
         enable = true;
         ports = [2222];
         openFirewall = false;
+        # Kept here instead of persisting /etc/ssh, which would hide sshd_config
+        hostKeys = [
+          {
+            path = "/persist/etc/ssh/ssh_host_ed25519_key";
+            type = "ed25519";
+          }
+        ];
         settings = {
           PermitRootLogin = "without-password";
-          PasswordAuthentication = true;
+          PasswordAuthentication = false;
+          KbdInteractiveAuthentication = false;
         };
       };
-      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [2222];
+      # The same keys that may unlock the disks at boot
+      users.users.kodnova.openssh.authorizedKeys.keys = config.boot.initrd.network.ssh.authorizedKeys;
     };
   };
 }
