@@ -41,6 +41,7 @@
         self.nixosModules.home-manager
         self.nixosModules.kodnova
         self.nixosModules.server
+        self.nixosModules.tailscale-https
         self.nixosModules.impermanence
       ];
     };
