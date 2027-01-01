@@ -7,7 +7,7 @@ file path, never the secret, so nothing secret reaches `/nix/store`.
 
 | File                 | Who can read it | Holds               |
 | -------------------- | --------------- | ------------------- |
-| `secrets/common.yaml` | you, sol, luna, zpm | `user-password` hash, `github-token` |
+| `secrets/common.yaml` | you, sol, luna, zpm | `user-password` hash, `github-token`, `t3-key` (SSH key) |
 
 ## Keys
 
@@ -51,6 +51,14 @@ T3 Code and the agents; `modules/features/github.nix`):
 
 Don't also save a token in T3 Code's settings or run `gh auth login`. Either one
 overrides this token on that machine.
+
+`t3-key` is the private SSH key T3 Code uses for git. It spans several lines, so
+it needs a `|` and every line indented:
+
+    t3-key: |
+        -----BEGIN OPENSSH PRIVATE KEY-----
+        ...
+        -----END OPENSSH PRIVATE KEY-----
 
 If your own key is lost, a machine's host key also works (as root):
 
