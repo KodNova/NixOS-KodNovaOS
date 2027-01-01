@@ -9,9 +9,6 @@ _: {
         zed-editor = {
           enable = true;
         };
-        neovide = {
-          enable = false;
-        };
       };
     };
   };

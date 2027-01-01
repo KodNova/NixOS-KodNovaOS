@@ -21,7 +21,7 @@ _: {
       users.users.kodnova = {
         # decrypted from secrets/common.yaml by sops-nix
         hashedPasswordFile = config.sops.secrets.user-password.path;
-        extraGroups = ["networkmanager" "wheel" "docker" "lp" "libvirtd" "video" "render"];
+        extraGroups = ["networkmanager" "wheel" "lp" "libvirtd" "video" "render"];
       };
     };
   };
