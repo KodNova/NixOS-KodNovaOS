@@ -41,7 +41,6 @@
         self.nixosModules.home-manager
         self.nixosModules.kodnova
         self.nixosModules.server
-        self.nixosModules.homepage
         self.nixosModules.impermanence
       ];
     };
